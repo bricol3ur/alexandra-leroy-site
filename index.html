@@ -291,45 +291,122 @@
     }
     .section-link:hover { color: #1a1a1a; }
  
-    .grid-editorial {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: auto;
-      gap: 10px;
+    /* ── GALERIE MASONRY ── */
+    .gallery-masonry {
+      column-count: 3;
+      column-gap: 8px;
     }
-    .grid-item {
-      background: #2a2a2a;
-      position: relative;
+    .gallery-masonry .gal-item {
+      break-inside: avoid;
+      margin-bottom: 8px;
       overflow: hidden;
+      cursor: pointer;
+      position: relative;
     }
-    .grid-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; height: 340px; }
-    .grid-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; height: 165px; }
-    .grid-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 2; height: 165px; }
-    .grid-item:nth-child(4) { grid-column: 6 / 9; grid-row: 2 / 3; height: 165px; }
-    .grid-item:nth-child(5) { grid-column: 9 / 13; grid-row: 2 / 3; height: 165px; }
-    .grid-item:nth-child(6) { grid-column: 1 / 5; height: 200px; }
-    .grid-item:nth-child(7) { grid-column: 5 / 9; height: 200px; }
-    .grid-item:nth-child(8) { grid-column: 9 / 13; height: 200px; }
- 
-    .grid-placeholder {
+    .gallery-masonry .gal-item img {
       width: 100%;
-      height: 100%;
-      display: flex;
+      height: auto;
+      display: block;
+      filter: grayscale(20%);
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+    .gallery-masonry .gal-item:hover img {
+      transform: scale(1.03);
+      filter: grayscale(0%);
+    }
+    .gallery-masonry .gal-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      transition: background 0.3s ease;
+    }
+    .gallery-masonry .gal-item:hover::after {
+      background: rgba(0,0,0,0.06);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10,10,10,0.96);
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 6px;
-      background: linear-gradient(135deg, #252525 0%, #303030 50%, #252525 100%);
     }
-    .grid-placeholder svg { opacity: 0.2; width: 28px; height: 28px; }
-    .grid-placeholder span {
+    .lightbox.active { display: flex; }
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox-img-wrap img.loaded { opacity: 1; }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
       font-family: 'Jost', sans-serif;
       font-weight: 200;
-      font-size: 8px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
+      transition: color 0.2s;
+      z-index: 10000;
+    }
+    .lightbox-close:hover { color: #fff; }
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
       color: #666;
-      opacity: 0.6;
+      font-size: 32px;
+      cursor: pointer;
+      padding: 20px 16px;
+      transition: color 0.2s;
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      z-index: 10000;
+      line-height: 1;
+    }
+    .lightbox-nav:hover { color: #fff; }
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+    .lightbox-counter {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: #555;
+    }
+
+    /* ── RESPONSIVE GALERIE ── */
+    @media (max-width: 768px) {
+      .gallery-masonry { column-count: 2; }
+    }
+    @media (max-width: 400px) {
+      .gallery-masonry { column-count: 1; }
     }
  
     .services { background: #f7f6f4; }
@@ -752,15 +829,49 @@
       <div class="section-title">Galerie</div>
       <a href="#" class="section-link">Voir le portfolio complet →</a>
     </div>
-    <div class="grid-editorial">
-      <div class="grid-item"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="#fff" stroke-width="0.8"/><path d="M4 27c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#fff" stroke-width="0.8"/></svg><span>Portrait</span></div></div>
-      <div class="grid-item"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><rect x="6" y="6" width="16" height="16" stroke="#fff" stroke-width="0.8"/></svg><span>Détail</span></div></div>
-      <div class="grid-item"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="#fff" stroke-width="0.8"/><path d="M4 27c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#fff" stroke-width="0.8"/></svg><span>Portrait</span></div></div>
-      <div class="grid-item"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><path d="M4 20L10 12L16 18L20 14L24 20" stroke="#fff" stroke-width="0.8"/></svg><span>Éditorial</span></div></div>
-      <div class="grid-item"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="8" stroke="#fff" stroke-width="0.8"/></svg><span>Matière</span></div></div>
-      <div class="grid-item" style="grid-column:1/5;height:200px;"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="#fff" stroke-width="0.8"/><path d="M4 27c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#fff" stroke-width="0.8"/></svg><span>Portrait</span></div></div>
-      <div class="grid-item" style="grid-column:5/9;height:200px;"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><path d="M8 20V14M14 20V10M20 20V16" stroke="#fff" stroke-width="0.8"/></svg><span>Éditorial</span></div></div>
-      <div class="grid-item" style="grid-column:9/13;height:200px;"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><rect x="6" y="8" width="16" height="12" rx="1" stroke="#fff" stroke-width="0.8"/><circle cx="14" cy="14" r="3" stroke="#fff" stroke-width="0.8"/></svg><span>Direction créative</span></div></div>
+    <div class="gallery-masonry" id="galleryMasonry">
+      <div class="gal-item" data-index="0"><img src="assets/img/photos/1.jpg" alt="Portrait 1" loading="lazy" /></div>
+      <div class="gal-item" data-index="1"><img src="assets/img/photos/2.jpg" alt="Portrait 2" loading="lazy" /></div>
+      <div class="gal-item" data-index="2"><img src="assets/img/photos/3.jpg" alt="Portrait 3" loading="lazy" /></div>
+      <div class="gal-item" data-index="3"><img src="assets/img/photos/4.jpg" alt="Portrait 4" loading="lazy" /></div>
+      <div class="gal-item" data-index="4"><img src="assets/img/photos/5.jpg" alt="Portrait 5" loading="lazy" /></div>
+      <div class="gal-item" data-index="5"><img src="assets/img/photos/6.jpg" alt="Portrait 6" loading="lazy" /></div>
+      <div class="gal-item" data-index="6"><img src="assets/img/photos/7.jpg" alt="Portrait 7" loading="lazy" /></div>
+      <div class="gal-item" data-index="7"><img src="assets/img/photos/8.jpg" alt="Portrait 8" loading="lazy" /></div>
+      <div class="gal-item" data-index="8"><img src="assets/img/photos/9.jpg" alt="Portrait 9" loading="lazy" /></div>
+      <div class="gal-item" data-index="9"><img src="assets/img/photos/10.jpg" alt="Portrait 10" loading="lazy" /></div>
+      <div class="gal-item" data-index="10"><img src="assets/img/photos/11.jpg" alt="Portrait 11" loading="lazy" /></div>
+      <div class="gal-item" data-index="11"><img src="assets/img/photos/12.jpg" alt="Portrait 12" loading="lazy" /></div>
+      <div class="gal-item" data-index="12"><img src="assets/img/photos/13.jpg" alt="Portrait 13" loading="lazy" /></div>
+      <div class="gal-item" data-index="13"><img src="assets/img/photos/14.jpg" alt="Portrait 14" loading="lazy" /></div>
+      <div class="gal-item" data-index="14"><img src="assets/img/photos/15.jpg" alt="Portrait 15" loading="lazy" /></div>
+      <div class="gal-item" data-index="15"><img src="assets/img/photos/16.jpg" alt="Portrait 16" loading="lazy" /></div>
+      <div class="gal-item" data-index="16"><img src="assets/img/photos/17.jpg" alt="Portrait 17" loading="lazy" /></div>
+      <div class="gal-item" data-index="17"><img src="assets/img/photos/18.jpg" alt="Portrait 18" loading="lazy" /></div>
+      <div class="gal-item" data-index="18"><img src="assets/img/photos/19.jpg" alt="Portrait 19" loading="lazy" /></div>
+      <div class="gal-item" data-index="19"><img src="assets/img/photos/20.jpg" alt="Portrait 20" loading="lazy" /></div>
+      <div class="gal-item" data-index="20"><img src="assets/img/photos/21.jpg" alt="Portrait 21" loading="lazy" /></div>
+      <div class="gal-item" data-index="21"><img src="assets/img/photos/22.jpg" alt="Portrait 22" loading="lazy" /></div>
+      <div class="gal-item" data-index="22"><img src="assets/img/photos/23.jpg" alt="Portrait 23" loading="lazy" /></div>
+      <div class="gal-item" data-index="23"><img src="assets/img/photos/24.jpg" alt="Portrait 24" loading="lazy" /></div>
+      <div class="gal-item" data-index="24"><img src="assets/img/photos/25.jpg" alt="Portrait 25" loading="lazy" /></div>
+      <div class="gal-item" data-index="25"><img src="assets/img/photos/26.jpg" alt="Portrait 26" loading="lazy" /></div>
+      <div class="gal-item" data-index="26"><img src="assets/img/photos/27.jpg" alt="Portrait 27" loading="lazy" /></div>
+      <div class="gal-item" data-index="27"><img src="assets/img/photos/28.jpg" alt="Portrait 28" loading="lazy" /></div>
+      <div class="gal-item" data-index="28"><img src="assets/img/photos/29.jpg" alt="Portrait 29" loading="lazy" /></div>
+      <div class="gal-item" data-index="29"><img src="assets/img/photos/30.jpg" alt="Portrait 30" loading="lazy" /></div>
+      <div class="gal-item" data-index="30"><img src="assets/img/photos/31.jpg" alt="Portrait 31" loading="lazy" /></div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+      <button class="lightbox-close" id="lbClose" aria-label="Fermer">×</button>
+      <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Précédent">‹</button>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Suivant">›</button>
+      <div class="lightbox-counter" id="lbCounter"></div>
     </div>
   </section>
  
@@ -893,22 +1004,82 @@
 
 </div>
 <script>
+  /* ── BURGER ── */
   const burger = document.querySelector('.burger');
   const menu   = document.getElementById('mobileMenu');
-
   burger.addEventListener('click', () => {
     const isOpen = menu.classList.toggle('open');
     burger.classList.toggle('open', isOpen);
     burger.setAttribute('aria-expanded', isOpen);
   });
-
-  // Fermer le menu au clic sur un lien
   menu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       menu.classList.remove('open');
       burger.classList.remove('open');
       burger.setAttribute('aria-expanded', false);
     });
+  });
+
+  /* ── LIGHTBOX ── */
+  const items    = Array.from(document.querySelectorAll('.gal-item'));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg    = document.getElementById('lbImg');
+  const lbCounter= document.getElementById('lbCounter');
+  let current    = 0;
+
+  function openLightbox(index) {
+    current = index;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    loadImage(current);
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+    lbImg.classList.remove('loaded');
+  }
+
+  function loadImage(index) {
+    lbImg.classList.remove('loaded');
+    const src = items[index].querySelector('img').src;
+    const alt = items[index].querySelector('img').alt;
+    lbImg.src = src;
+    lbImg.alt = alt;
+    lbCounter.textContent = (index + 1) + ' / ' + items.length;
+    lbImg.onload = () => lbImg.classList.add('loaded');
+  }
+
+  function navigate(dir) {
+    current = (current + dir + items.length) % items.length;
+    loadImage(current);
+  }
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => openLightbox(i));
+  });
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => navigate(-1));
+  document.getElementById('lbNext').addEventListener('click', () => navigate(1));
+
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowLeft')   navigate(-1);
+    if (e.key === 'ArrowRight')  navigate(1);
+  });
+
+  /* ── SWIPE MOBILE LIGHTBOX ── */
+  let touchStartX = 0;
+  lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend',   e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
   });
 </script>
 </body>
