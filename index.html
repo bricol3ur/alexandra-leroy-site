@@ -770,6 +770,21 @@
         font-size: 10px;
       }
     }
+    /* ── GALERIE : photos cachées par défaut ── */
+    .gal-item.gal-hidden {
+      display: none;
+    }
+
+    /* ── BOUTON VOIR PLUS / RÉDUIRE ── */
+    .gallery-more {
+      text-align: center;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    #btnReduire { display: none; }
   </style>
 </head>
  
@@ -861,6 +876,11 @@
       <div class="gal-item" data-index="28"><img src="assets/img/photos/29.jpg" alt="Portrait 29" loading="lazy" /></div>
       <div class="gal-item" data-index="29"><img src="assets/img/photos/30.jpg" alt="Portrait 30" loading="lazy" /></div>
       <div class="gal-item" data-index="30"><img src="assets/img/photos/31.jpg" alt="Portrait 31" loading="lazy" /></div>
+    </div>
+
+    <div class="gallery-more" id="galleryMore">
+      <button class="btn-outline" id="btnVoirPlus">Voir les 22 autres portraits</button>
+      <button class="btn-outline" id="btnReduire">Réduire la galerie ↑</button>
     </div>
 
     <!-- LIGHTBOX -->
@@ -1026,6 +1046,60 @@
   const lbImg    = document.getElementById('lbImg');
   const lbCounter= document.getElementById('lbCounter');
   let current    = 0;
+
+  /* ── VOIR PLUS / RÉDUIRE ── */
+  const VISIBLE_DEFAULT = 9;
+  const gallerySection  = document.getElementById('galleryMasonry');
+  const galleryMore     = document.getElementById('galleryMore');
+  const btnVoirPlus     = document.getElementById('btnVoirPlus');
+  const btnReduire      = document.getElementById('btnReduire');
+
+  items.forEach((item, i) => {
+    if (i >= VISIBLE_DEFAULT) item.classList.add('gal-hidden');
+  });
+
+  function déployerGalerie() {
+    items.forEach(item => item.classList.remove('gal-hidden'));
+    btnVoirPlus.style.display  = 'none';
+    btnReduire.style.display   = 'inline-block';
+  }
+
+  function reduireGalerie() {
+    items.forEach((item, i) => {
+      if (i >= VISIBLE_DEFAULT) item.classList.add('gal-hidden');
+    });
+    btnVoirPlus.style.display  = 'inline-block';
+    btnReduire.style.display   = 'none';
+    gallerySection.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  btnVoirPlus.addEventListener('click', déployerGalerie);
+  btnReduire.addEventListener('click', reduireGalerie);
+
+  /* ── LIEN "Voir le portfolio complet" (header galerie) ── */
+  const lienPortfolio = document.querySelector('.section-link');
+  if (lienPortfolio) {
+    lienPortfolio.addEventListener('click', e => {
+      e.preventDefault();
+      déployerGalerie();
+      gallerySection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  /* ── LIEN "Portfolio" dans la nav ── */
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(link => {
+    if (link.textContent.trim() === 'Portfolio') {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        déployerGalerie();
+        gallerySection.scrollIntoView({ behavior: 'smooth' });
+        // fermer le menu mobile si ouvert
+        menu.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+      });
+    }
+  });
 
   function openLightbox(index) {
     current = index;
