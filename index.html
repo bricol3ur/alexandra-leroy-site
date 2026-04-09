@@ -1086,6 +1086,42 @@
     });
   }
 
+  /* ── LIENS CONTACT + BOUTONS RÉSERVER ── */
+  const contactTarget = document.querySelector('.contact-section');
+
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(link => {
+    if (link.textContent.trim() === 'Contact') {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        contactTarget.scrollIntoView({ behavior: 'smooth' });
+        menu.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+      });
+    }
+  });
+
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.trim() === 'Réserver une séance' || btn.textContent.trim() === 'Réserver') {
+      btn.addEventListener('click', () => {
+        contactTarget.scrollIntoView({ behavior: 'smooth' });
+        menu.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+      });
+    }
+  });
+
+  /* ── BOUTON "Voir le portfolio" (hero) ── */
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    if (btn.textContent.trim() === 'Voir le portfolio') {
+      btn.addEventListener('click', () => {
+        déployerGalerie();
+        gallerySection.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  });
+
   /* ── LIEN "Portfolio" dans la nav ── */
   document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(link => {
     if (link.textContent.trim() === 'Portfolio') {
