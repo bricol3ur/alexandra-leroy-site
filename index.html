@@ -1,505 +1,592 @@
-
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+SC:wght@300;400&family=Jost:wght@200;300;400&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  .al-site {
-    font-family: 'Jost', sans-serif;
-    background: #fff;
-    color: #1a1a1a;
-    max-width: 1100px;
-    margin: 0 auto;
-    font-size: 14px;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ 
+  <!-- SEO Primary -->
+  <title>Alexandra Leroy — Photographe &amp; Directrice Artistique</title>
+  <meta name="description" content="Alexandra Leroy, photographe et directrice artistique basée à Poitiers. Portrait studio, portrait éditorial, direction créative — des images élégantes, puissantes, sincères." />
+  <meta name="keywords" content="photographe portrait Poitiers, photographe éditorial, direction artistique, studio photo Poitiers, Alexandra Leroy photographe" />
+  <meta name="author" content="Alexandra Leroy" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.alexandraleroy.fr/" />
+ 
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alexandraleroy.fr/" />
+  <meta property="og:title" content="Alexandra Leroy — Photographe &amp; Directrice Artistique" />
+  <meta property="og:description" content="Portrait studio, portrait éditorial, direction créative. Un regard féminin, précis, sensible. Basée à Poitiers." />
+  <meta property="og:image" content="https://www.alexandraleroy.fr/og-image.jpg" />
+  <!-- og:image : remplacer par l'URL de votre image de partage (1200×630 px recommandé) -->
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Alexandra Leroy" />
+ 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@alexandra.leroy" />
+  <meta name="twitter:title" content="Alexandra Leroy — Photographe &amp; Directrice Artistique" />
+  <meta name="twitter:description" content="Portrait studio, portrait éditorial, direction créative. Un regard féminin, précis, sensible. Basée à Poitiers." />
+  <meta name="twitter:image" content="https://www.alexandraleroy.fr/og-image.jpg" />
+ 
+  <!-- Couleur de thème (barre mobile) -->
+  <meta name="theme-color" content="#1a1a1a" />
+ 
+  <!-- Favicon — remplacer par vos fichiers -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+ 
+  <!-- Données structurées JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexandra Leroy",
+    "jobTitle": "Photographe & Directrice Artistique",
+    "url": "https://www.alexandraleroy.fr",
+    "email": "hello@alexandraleroy.fr",
+    "image": "https://www.alexandraleroy.fr/og-image.jpg",
+    "sameAs": [
+      "https://www.instagram.com/alexandra.leroy"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Poitiers",
+      "addressCountry": "FR"
+    },
+    "description": "Photographe et directrice artistique basée à Poitiers, spécialisée en portrait studio, portrait éditorial et direction créative.",
+    "knowsAbout": ["Portrait photographique", "Direction artistique", "Photographie éditoriale"]
   }
-
-  .serif { font-family: 'Cormorant Garamond', serif; }
-  .sc { font-family: 'Cormorant SC', serif; }
-
-  nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 28px 48px;
-    position: relative;
-    border-bottom: 0.5px solid #e0e0e0;
-  }
-  nav .logo {
-    font-family: 'Cormorant SC', serif;
-    font-weight: 300;
-    font-size: 17px;
-    letter-spacing: 0.12em;
-    color: #1a1a1a;
-  }
-  nav ul {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-  nav ul li a {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #555;
-    text-decoration: none;
-  }
-  nav ul li a:hover { color: #1a1a1a; }
-
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 560px;
-  }
-  .hero-img {
-    background: linear-gradient(160deg, #1a1a1a 0%, #3a3a3a 50%, #2c2c2c 100%);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    padding: 40px;
-  }
-  .hero-img-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 8px;
-    opacity: 0.18;
-  }
-  .hero-img-placeholder svg { width: 64px; height: 64px; }
-  .hero-img-placeholder span {
-    font-family: 'Jost', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #fff;
-  }
-  .hero-content {
-    background: #f7f6f4;
-    padding: 64px 56px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .hero-eyebrow {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #888;
-    margin-bottom: 20px;
-  }
-  .hero-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 52px;
-    line-height: 1.05;
-    color: #1a1a1a;
-    margin-bottom: 6px;
-  }
-  .hero-name em {
-    font-style: italic;
-    font-weight: 300;
-  }
-  .hero-tagline {
-    font-family: 'Cormorant SC', serif;
-    font-weight: 300;
-    font-size: 13px;
-    letter-spacing: 0.18em;
-    color: #888;
-    margin-bottom: 28px;
-  }
-  .hero-sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 16px;
-    line-height: 1.7;
-    color: #666;
-    margin-bottom: 44px;
-    max-width: 280px;
-  }
-  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn-primary {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    padding: 13px 28px;
-    background: #1a1a1a;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-  }
-  .btn-primary:hover { background: #333; }
-  .btn-outline {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    padding: 13px 28px;
-    background: transparent;
-    color: #1a1a1a;
-    border: 0.5px solid #1a1a1a;
-    cursor: pointer;
-  }
-  .btn-outline:hover { background: #f0eeeb; }
-
-  section { padding: 80px 48px; }
-
-  .manifeste {
-    background: #1a1a1a;
-    color: #e8e6e1;
-    text-align: center;
-    padding: 80px 80px;
-  }
-  .manifeste-label {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: #666;
-    margin-bottom: 32px;
-  }
-  .manifeste-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 26px;
-    line-height: 1.75;
-    color: #e8e6e1;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .manifeste-text em { color: #bbb; font-style: normal; }
-
-  .galerie {
-    background: #fff;
-    padding: 80px 48px;
-  }
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 40px;
-  }
-  .section-title {
-    font-family: 'Cormorant SC', serif;
-    font-weight: 300;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #888;
-  }
-  .section-link {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #888;
-    text-decoration: none;
-  }
-  .section-link:hover { color: #1a1a1a; }
-
-  .grid-editorial {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: auto;
-    gap: 10px;
-  }
-  .grid-item {
-    background: #2a2a2a;
-    position: relative;
-    overflow: hidden;
-  }
-  .grid-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; height: 340px; }
-  .grid-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; height: 165px; }
-  .grid-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 2; height: 165px; }
-  .grid-item:nth-child(4) { grid-column: 6 / 9; grid-row: 2 / 3; height: 165px; }
-  .grid-item:nth-child(5) { grid-column: 9 / 13; grid-row: 2 / 3; height: 165px; }
-  .grid-item:nth-child(6) { grid-column: 1 / 5; height: 200px; }
-  .grid-item:nth-child(7) { grid-column: 5 / 9; height: 200px; }
-  .grid-item:nth-child(8) { grid-column: 9 / 13; height: 200px; }
-
-  .grid-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-    background: linear-gradient(135deg, #252525 0%, #303030 50%, #252525 100%);
-  }
-  .grid-placeholder svg { opacity: 0.2; width: 28px; height: 28px; }
-  .grid-placeholder span {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 8px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #666;
-    opacity: 0.6;
-  }
-
-  .services { background: #f7f6f4; }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: #e0e0e0;
-    border: 0.5px solid #e0e0e0;
-    margin-top: 40px;
-  }
-  .service-item {
-    background: #f7f6f4;
-    padding: 48px 40px;
-  }
-  .service-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 13px;
-    color: #bbb;
-    margin-bottom: 20px;
-  }
-  .service-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: 22px;
-    color: #1a1a1a;
-    margin-bottom: 16px;
-    line-height: 1.2;
-  }
-  .service-desc {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 14px;
-    line-height: 1.75;
-    color: #777;
-  }
-
-  .apropos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .apropos-img {
-    background: linear-gradient(160deg, #2c2c2c 0%, #404040 100%);
-    height: 440px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .apropos-text-block {}
-  .apropos-label {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: #888;
-    margin-bottom: 24px;
-  }
-  .apropos-heading {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 36px;
-    line-height: 1.2;
-    color: #1a1a1a;
-    margin-bottom: 24px;
-  }
-  .apropos-heading em { font-style: italic; }
-  .apropos-body {
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    font-size: 13px;
-    line-height: 1.9;
-    color: #666;
-    margin-bottom: 32px;
-  }
-
-  .temoignages {
-    background: #1a1a1a;
-    text-align: center;
-    padding: 80px 80px;
-  }
-  .temoignages-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px;
-    margin-top: 56px;
-  }
-  .temoignage-quote {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 18px;
-    line-height: 1.8;
-    color: #c8c4bc;
-    margin-bottom: 20px;
-  }
-  .temoignage-author {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #555;
-  }
-  .quote-mark {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 56px;
-    line-height: 0.7;
-    color: #333;
-    margin-bottom: 16px;
-  }
-
-  .instagram-band {
-    padding: 56px 48px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    border-top: 0.5px solid #e8e8e8;
-    border-bottom: 0.5px solid #e8e8e8;
-  }
-  .insta-info {}
-  .insta-label {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #888;
-    margin-bottom: 8px;
-  }
-  .insta-handle {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    color: #1a1a1a;
-    margin-bottom: 4px;
-  }
-  .insta-followers {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 11px;
-    color: #888;
-    letter-spacing: 0.08em;
-  }
-  .insta-grid {
-    display: flex;
-    gap: 8px;
-  }
-  .insta-thumb {
-    width: 90px;
-    height: 90px;
-    background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
-  }
-
-  .contact-section {
-    background: #f7f6f4;
-    padding: 80px 80px;
-  }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    margin-top: 40px;
-  }
-  .contact-info-label {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #888;
-    margin-bottom: 6px;
-  }
-  .contact-info-val {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px;
-    color: #1a1a1a;
-    margin-bottom: 24px;
-  }
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 20px;
-  }
-  .form-field label {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #888;
-  }
-  .form-field input,
-  .form-field select,
-  .form-field textarea {
-    background: #fff;
-    border: 0.5px solid #d5d5d5;
-    padding: 12px 14px;
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    font-size: 13px;
-    color: #1a1a1a;
-    outline: none;
-    width: 100%;
-  }
-  .form-field input:focus,
-  .form-field select:focus,
-  .form-field textarea:focus {
-    border-color: #1a1a1a;
-  }
-  .form-field textarea { min-height: 100px; resize: vertical; }
-  .form-field select { appearance: none; cursor: pointer; }
-
-  footer {
-    background: #1a1a1a;
-    padding: 32px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  footer .footer-logo {
-    font-family: 'Cormorant SC', serif;
-    font-weight: 300;
-    font-size: 14px;
-    letter-spacing: 0.12em;
-    color: #888;
-  }
-  footer .footer-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-  footer .footer-links a {
-    font-family: 'Jost', sans-serif;
-    font-weight: 200;
-    font-size: 9px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #555;
-    text-decoration: none;
-  }
-  footer .footer-links a:hover { color: #888; }
-</style>
-
+  </script>
+ 
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+SC:wght@300;400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+ 
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+SC:wght@300;400&family=Jost:wght@200;300;400&display=swap');
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    .al-site {
+      font-family: 'Jost', sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      max-width: 1100px;
+      margin: 0 auto;
+      font-size: 14px;
+    }
+ 
+    .serif { font-family: 'Cormorant Garamond', serif; }
+    .sc { font-family: 'Cormorant SC', serif; }
+ 
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      position: relative;
+      border-bottom: 0.5px solid #e0e0e0;
+    }
+    nav .logo {
+      font-family: 'Cormorant SC', serif;
+      font-weight: 300;
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      color: #1a1a1a;
+    }
+    nav ul {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    nav ul li a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #555;
+      text-decoration: none;
+    }
+    nav ul li a:hover { color: #1a1a1a; }
+ 
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .hero-img {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px;
+    }
+    .hero-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0.18;
+    }
+    .hero-img-placeholder svg { width: 64px; height: 64px; }
+    .hero-img-placeholder span {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .hero-content {
+      background: #f7f6f4;
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 20px;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 52px;
+      line-height: 1.05;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+    .hero-name em {
+      font-style: italic;
+      font-weight: 300;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant SC', serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: #888;
+      margin-bottom: 28px;
+    }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #666;
+      margin-bottom: 44px;
+      max-width: 280px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #333; }
+    .btn-outline {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      background: transparent;
+      color: #1a1a1a;
+      border: 0.5px solid #1a1a1a;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #f0eeeb; }
+ 
+    section { padding: 80px 48px; }
+ 
+    .manifeste {
+      background: #1a1a1a;
+      color: #e8e6e1;
+      text-align: center;
+      padding: 80px 80px;
+    }
+    .manifeste-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 32px;
+    }
+    .manifeste-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 26px;
+      line-height: 1.75;
+      color: #e8e6e1;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .manifeste-text em { color: #bbb; font-style: normal; }
+ 
+    .galerie {
+      background: #fff;
+      padding: 80px 48px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-family: 'Cormorant SC', serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .section-link {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888;
+      text-decoration: none;
+    }
+    .section-link:hover { color: #1a1a1a; }
+ 
+    .grid-editorial {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 10px;
+    }
+    .grid-item {
+      background: #2a2a2a;
+      position: relative;
+      overflow: hidden;
+    }
+    .grid-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; height: 340px; }
+    .grid-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; height: 165px; }
+    .grid-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 2; height: 165px; }
+    .grid-item:nth-child(4) { grid-column: 6 / 9; grid-row: 2 / 3; height: 165px; }
+    .grid-item:nth-child(5) { grid-column: 9 / 13; grid-row: 2 / 3; height: 165px; }
+    .grid-item:nth-child(6) { grid-column: 1 / 5; height: 200px; }
+    .grid-item:nth-child(7) { grid-column: 5 / 9; height: 200px; }
+    .grid-item:nth-child(8) { grid-column: 9 / 13; height: 200px; }
+ 
+    .grid-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      background: linear-gradient(135deg, #252525 0%, #303030 50%, #252525 100%);
+    }
+    .grid-placeholder svg { opacity: 0.2; width: 28px; height: 28px; }
+    .grid-placeholder span {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 8px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #666;
+      opacity: 0.6;
+    }
+ 
+    .services { background: #f7f6f4; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #e0e0e0;
+      border: 0.5px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .service-item {
+      background: #f7f6f4;
+      padding: 48px 40px;
+    }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 22px;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .service-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #777;
+    }
+ 
+    .apropos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .apropos-img {
+      height: 440px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .apropos-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .apropos-text-block {}
+    .apropos-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 24px;
+    }
+    .apropos-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 36px;
+      line-height: 1.2;
+      color: #1a1a1a;
+      margin-bottom: 24px;
+    }
+    .apropos-heading em { font-style: italic; }
+    .apropos-body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #666;
+      margin-bottom: 32px;
+    }
+ 
+    .temoignages {
+      background: #1a1a1a;
+      text-align: center;
+      padding: 80px 80px;
+    }
+    .temoignages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 56px;
+    }
+    .temoignage-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #c8c4bc;
+      margin-bottom: 20px;
+    }
+    .temoignage-author {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      line-height: 0.7;
+      color: #333;
+      margin-bottom: 16px;
+    }
+ 
+    .instagram-band {
+      padding: 56px 48px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      border-top: 0.5px solid #e8e8e8;
+      border-bottom: 0.5px solid #e8e8e8;
+    }
+    .insta-info {}
+    .insta-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .insta-handle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .insta-followers {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 11px;
+      color: #888;
+      letter-spacing: 0.08em;
+    }
+    .insta-grid {
+      display: flex;
+      gap: 8px;
+    }
+    .insta-thumb {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+    }
+ 
+    .contact-section {
+      background: #f7f6f4;
+      padding: 80px 80px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 40px;
+    }
+    .contact-info-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    .contact-info-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #1a1a1a;
+      margin-bottom: 24px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .form-field label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: #fff;
+      border: 0.5px solid #d5d5d5;
+      padding: 12px 14px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: #1a1a1a;
+      outline: none;
+      width: 100%;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: #1a1a1a;
+    }
+    .form-field textarea { min-height: 100px; resize: vertical; }
+    .form-field select { appearance: none; cursor: pointer; }
+ 
+    footer {
+      background: #1a1a1a;
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer .footer-logo {
+      font-family: 'Cormorant SC', serif;
+      font-weight: 300;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: #888;
+    }
+    footer .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    footer .footer-links a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #555;
+      text-decoration: none;
+    }
+    footer .footer-links a:hover { color: #888; }
+  </style>
+</head>
+ 
+<body>
+ 
 <div class="al-site">
-
+ 
   <nav>
     <div class="logo">Alexandra Leroy</div>
     <ul>
@@ -510,16 +597,10 @@
     </ul>
     <button class="btn-primary" style="font-size:9px;padding:10px 22px;letter-spacing:0.22em;">Réserver</button>
   </nav>
-
+ 
   <section class="hero" style="padding:0;">
     <div class="hero-img">
-      <div class="hero-img-placeholder">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="22" r="10" stroke="#fff" stroke-width="1"/>
-          <path d="M10 58c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="#fff" stroke-width="1"/>
-        </svg>
-        <span>Portrait plein écran</span>
-      </div>
+      <img src="assets/img/homepage/alex1.jpg" alt="Alexandra Leroy — Photographe portrait Poitiers" />
     </div>
     <div class="hero-content">
       <div class="hero-eyebrow">Studio portrait · Poitiers</div>
@@ -532,7 +613,7 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="manifeste">
     <div class="manifeste-label">Manifeste</div>
     <div class="manifeste-text">
@@ -541,7 +622,7 @@
       <em>Créer des portraits élégants, puissants, sincères.</em>
     </div>
   </div>
-
+ 
   <section class="galerie">
     <div class="section-header">
       <div class="section-title">Galerie</div>
@@ -558,7 +639,7 @@
       <div class="grid-item" style="grid-column:9/13;height:200px;"><div class="grid-placeholder"><svg viewBox="0 0 28 28" fill="none"><rect x="6" y="8" width="16" height="12" rx="1" stroke="#fff" stroke-width="0.8"/><circle cx="14" cy="14" r="3" stroke="#fff" stroke-width="0.8"/></svg><span>Direction créative</span></div></div>
     </div>
   </section>
-
+ 
   <section class="services">
     <div class="section-header">
       <div class="section-title">Services</div>
@@ -581,14 +662,11 @@
       </div>
     </div>
   </section>
-
+ 
   <section style="padding: 80px 48px; background:#fff;">
     <div class="apropos">
       <div class="apropos-img">
-        <div class="grid-placeholder">
-          <svg viewBox="0 0 64 64" fill="none" width="48" height="48"><circle cx="32" cy="22" r="10" stroke="#fff" stroke-width="0.8"/><path d="M10 58c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="#fff" stroke-width="0.8"/></svg>
-          <span style="font-size:9px;letter-spacing:0.2em;color:#666;">Portrait intimiste</span>
-        </div>
+        <img src="assets/img/homepage/alex2.jpg" alt="Alexandra Leroy — Portrait intimiste" />
       </div>
       <div class="apropos-text-block">
         <div class="apropos-label">À propos</div>
@@ -601,7 +679,7 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="temoignages">
     <div class="section-title" style="color:#444;">Témoignages</div>
     <div class="temoignages-grid">
@@ -622,7 +700,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="instagram-band">
     <div class="insta-info">
       <div class="insta-label">Instagram</div>
@@ -637,13 +715,13 @@
     </div>
     <button class="btn-outline">Voir le profil →</button>
   </div>
-
+ 
   <div class="contact-section">
     <div class="section-title" style="color:#888;">Contact</div>
     <div class="contact-grid">
       <div>
         <div class="contact-info-label">Email</div>
-        <div class="contact-info-val">hello@alexandraleroy.fr</div>
+        <div class="contact-info-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="462e232a2a2906272a233e27282234272a2334293f682034">[email&#160;protected]</a></div>
         <div class="contact-info-label">Localisation</div>
         <div class="contact-info-val">Poitiers — Paris</div>
         <div class="contact-info-label">Instagram</div>
@@ -654,25 +732,25 @@
       </div>
       <div>
         <div class="form-field">
-          <label>Nom</label>
-          <input type="text" placeholder="Votre nom" />
+          <label for="contact-nom">Nom</label>
+          <input id="contact-nom" type="text" placeholder="Votre nom" autocomplete="name" />
         </div>
         <div class="form-field">
-          <label>Email</label>
-          <input type="email" placeholder="votre@email.fr" />
+          <label for="contact-email">Email</label>
+          <input id="contact-email" type="email" placeholder="votre@email.fr" autocomplete="email" />
         </div>
         <div class="form-field">
-          <label>Type de séance</label>
-          <select>
+          <label for="contact-seance">Type de séance</label>
+          <select id="contact-seance">
             <option value="">Sélectionner…</option>
-            <option>Portrait studio</option>
-            <option>Portrait éditorial</option>
-            <option>Direction créative</option>
+            <option value="portrait-studio">Portrait studio</option>
+            <option value="portrait-editorial">Portrait éditorial</option>
+            <option value="direction-creative">Direction créative</option>
           </select>
         </div>
         <div class="form-field">
-          <label>Message</label>
-          <textarea placeholder="Votre message…"></textarea>
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" placeholder="Votre message…"></textarea>
         </div>
         <button class="btn-primary" style="width:100%;padding:15px;letter-spacing:0.22em;">Envoyer</button>
       </div>
@@ -682,7 +760,7 @@
   <footer>
     <div class="footer-logo">Alexandra Leroy</div>
     <ul class="footer-links">
-      <li><a href="#">Instagram</a></li>
+      <li><a href="https://www.instagram.com/alexandra.leroy" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       <li><a href="#">Contact</a></li>
       <li><a href="#">Mentions légales</a></li>
       <li><a href="#">Confidentialité</a></li>
@@ -690,3 +768,6 @@
   </footer>
 
 </div>
+
+</body>
+</html>
