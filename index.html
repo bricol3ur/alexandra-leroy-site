@@ -95,11 +95,19 @@
       border-bottom: 0.5px solid #e0e0e0;
     }
     nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-family: 'Cormorant SC', serif;
       font-weight: 300;
       font-size: 17px;
       letter-spacing: 0.12em;
       color: #1a1a1a;
+    }
+    nav .logo img {
+      height: 32px;
+      width: auto;
+      display: block;
     }
     nav ul {
       display: flex;
@@ -830,7 +838,10 @@
 <div class="al-site">
  
   <nav>
-    <div class="logo">Alexandra Leroy</div>
+    <div class="logo">
+      <img src="assets/img/ui/logo2.png" alt="" />
+      Alexandra Leroy
+    </div>
     <ul class="nav-links">
       <li><a href="#">Portfolio</a></li>
       <li><a href="#">Services</a></li>
